@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-background: #050508;
+  --color-foreground: #ffffff;
+
+  --color-glass-100: rgba(255, 255, 255, 0.1);
+  --color-glass-200: rgba(255, 255, 255, 0.2);
+  --color-glass-300: rgba(255, 255, 255, 0.3);
+
+  --color-neon-blue: #00f3ff;
+  --color-neon-green: #0aff00;
+  --color-neon-purple: #bd00ff;
+  --color-neon-red: #ff0055;
+
+  --color-lab-dark: #0a0a12;
+  --color-lab-panel: #151520;
+  --color-lab-border: #2a2a35;
+
+  /* Shadows */
+  --shadow-neon-blue: 0 0 10px #00f3ff, 0 0 20px #00f3ff44;
+  --shadow-neon-green: 0 0 10px #0aff00, 0 0 20px #0aff0044;
+
+  /* Animations */
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* Base Styles */
+:root {
+  --foreground: #ffffff;
+  --background: #050508;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+/* Utilities */
+@utility glass-panel {
+  background-color: var(--color-glass-100);
+  backdrop-filter: blur(12px);
+  border-width: 1px;
+  border-color: var(--color-lab-border);
+  border-radius: 0.75rem;
+  /* rounded-xl */
+}
+
+@utility neon-text-blue {
+  text-shadow: 0 0 10px var(--color-neon-blue);
+}
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
