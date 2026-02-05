@@ -315,7 +315,6 @@ export default function Workspace({ initialNodes = [] }: WorkspaceProps) {
                 {activeReaction && (
                     <EducationalModal
                         reaction={activeReaction.reaction}
-                        position={activeReaction.position}
                         onClose={() => setActiveReaction(null)}
                     />
                 )}
@@ -643,9 +642,7 @@ export default function Workspace({ initialNodes = [] }: WorkspaceProps) {
                 history={reactionHistory}
                 isExpanded={historyExpanded}
                 onToggle={() => setHistoryExpanded(!historyExpanded)}
-                onDelete={(idx) => {
-                    setReactionHistory(prev => prev.filter((_, i) => i !== idx));
-                }}
+                onClear={() => setReactionHistory([])}
             />
 
             {/* Reaction Guide Modal */}
